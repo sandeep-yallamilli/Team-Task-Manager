@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { 
-  CheckCircle2, 
-  BarChart3, 
-  Layers3, 
-  Sparkles, 
-  ArrowRight, 
-  Plus, 
-  Users, 
-  Zap, 
-  MessageSquare, 
-  ChevronDown, 
-  Shield, 
+import {
+  CheckCircle2,
+  BarChart3,
+  Layers3,
+  Sparkles,
+  ArrowRight,
+  Plus,
+  Users,
+  Zap,
+  MessageSquare,
+  ChevronDown,
+  Shield,
   Activity,
   Code,
   Clock,
@@ -25,7 +25,7 @@ import ThemeToggle from '../components/common/ThemeToggle';
 
 const Landing = ({ theme, onThemeToggle }) => {
   const { isAuthenticated } = useSelector((state) => state.auth);
-  
+
   // State for team calculator slider
   const [teamSize, setTeamSize] = useState(12);
 
@@ -100,7 +100,7 @@ const Landing = ({ theme, onThemeToggle }) => {
           </div>
           <span className="text-lg font-black tracking-tight text-white heading-gradient">Team Task Manager</span>
         </div>
-        
+
         <nav className="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-widest text-slate-400">
           <a href="#features" className="hover:text-white transition-colors">Bento Features</a>
           <a href="#calculator" className="hover:text-white transition-colors">Team Calc</a>
@@ -127,9 +127,9 @@ const Landing = ({ theme, onThemeToggle }) => {
             <Sparkles size={12} className="text-indigo-400" />
             Designed for developer efficiency
           </div>
-          
+
           <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] text-white mb-6">
-            The next-generation <br/>
+            The next-generation <br />
             <span className="bg-linear-to-r from-sky-400 via-indigo-400 to-pink-500 bg-clip-text text-transparent">
               agile board for teams
             </span>
@@ -141,7 +141,7 @@ const Landing = ({ theme, onThemeToggle }) => {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/signup" className="btn-primary w-full sm:w-auto px-8 py-4 font-black rounded-xl text-sm flex items-center justify-center gap-2 group shadow-xl">
-              Launch Dynamic Workspace 
+              Launch Dynamic Workspace
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <a href="#features" className="w-full sm:w-auto btn-secondary px-8 py-4 font-bold rounded-xl text-sm hover:bg-white/10 transition-colors">
@@ -172,11 +172,11 @@ const Landing = ({ theme, onThemeToggle }) => {
 
           {/* Bento Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
+
             {/* Bento Card 1: Live Chatroom Simulator (Double Column on Large) */}
             <div className="md:col-span-2 glass rounded-3xl p-6 border border-white/5 flex flex-col justify-between h-[360px] relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-48 h-48 bg-linear-to-br from-indigo-500/5 to-transparent rounded-full blur-2xl" />
-              
+
               <div>
                 <div className="flex justify-between items-start mb-4">
                   <div>
@@ -215,8 +215,8 @@ const Landing = ({ theme, onThemeToggle }) => {
 
                 {/* Simulated Chat Input */}
                 <form onSubmit={handleSendChatMessage} className="flex gap-1.5 mt-2 pt-2 border-t border-white/5">
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={chatInput}
                     onChange={(e) => setChatInput(e.target.value)}
                     placeholder="Type in live simulator chat..."
@@ -253,34 +253,34 @@ const Landing = ({ theme, onThemeToggle }) => {
                 <svg className="w-full h-full overflow-visible" viewBox="0 0 100 50">
                   <defs>
                     <linearGradient id="gradient-velocity" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10b981" stopOpacity="0.25"/>
-                      <stop offset="100%" stopColor="#10b981" stopOpacity="0"/>
+                      <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
                     </linearGradient>
                   </defs>
-                  
+
                   {/* Grid Lines */}
                   <line x1="0" y1="10" x2="100" y2="10" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5" />
                   <line x1="0" y1="25" x2="100" y2="25" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5" />
                   <line x1="0" y1="40" x2="100" y2="40" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5" />
 
                   {/* Area */}
-                  <path 
-                    d="M 5 45 Q 25 15, 45 35 T 85 10 L 95 45 Z" 
-                    fill="url(#gradient-velocity)" 
+                  <path
+                    d="M 5 45 Q 25 15, 45 35 T 85 10 L 95 45 Z"
+                    fill="url(#gradient-velocity)"
                   />
                   {/* Stroke Line */}
-                  <path 
-                    d="M 5 45 Q 25 15, 45 35 T 85 10" 
-                    fill="none" 
-                    stroke="#10b981" 
-                    strokeWidth="2" 
+                  <path
+                    d="M 5 45 Q 25 15, 45 35 T 85 10"
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="2"
                     className="stroke-dash"
                   />
                   {/* Dot */}
                   <circle cx="85" cy="10" r="3" fill="#10b981" />
                   <circle cx="85" cy="10" r="6" fill="#10b981" opacity="0.3" className="animate-ping" />
                 </svg>
-                
+
                 <div className="absolute top-2 left-3 flex gap-4 text-[9px] text-slate-500 font-bold uppercase">
                   <span>Sprint v1.2</span>
                   <span className="text-emerald-400 font-black">+42% Velocity</span>
@@ -349,19 +349,18 @@ const Landing = ({ theme, onThemeToggle }) => {
                 {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((day, idx) => (
                   <span key={idx} className="font-bold text-slate-500 uppercase">{day}</span>
                 ))}
-                
+
                 {[...Array(14)].map((_, idx) => {
                   const dayNum = idx + 10;
                   const isDue = dayNum === 14 || dayNum === 21;
                   const isActive = dayNum === 19;
                   return (
-                    <div 
-                      key={idx} 
-                      className={`py-2 rounded-lg border transition-all ${
-                        isActive ? 'bg-indigo-600 border-indigo-400 text-white font-extrabold shadow-lg shadow-indigo-500/20' :
+                    <div
+                      key={idx}
+                      className={`py-2 rounded-lg border transition-all ${isActive ? 'bg-indigo-600 border-indigo-400 text-white font-extrabold shadow-lg shadow-indigo-500/20' :
                         isDue ? 'bg-rose-500/10 border-rose-500/30 text-rose-300 font-bold' :
-                        'bg-white/5 border-white/5 hover:border-slate-700 text-slate-400'
-                      }`}
+                          'bg-white/5 border-white/5 hover:border-slate-700 text-slate-400'
+                        }`}
                     >
                       {dayNum}
                       {isDue && <span className="block text-[6px] text-rose-400 uppercase font-black tracking-wider">Due</span>}
@@ -378,7 +377,7 @@ const Landing = ({ theme, onThemeToggle }) => {
         {/* Live Team Size Calculator Simulator */}
         <section id="calculator" className="py-16 rounded-3xl border border-white/10 bg-slate-950/40 relative overflow-hidden my-12 px-6 md:px-12">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            
+
             <div className="lg:col-span-5 text-left">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-400 uppercase tracking-widest bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-full mb-6">
                 <Sliders size={12} /> Team Capacity Calculator
@@ -396,10 +395,10 @@ const Landing = ({ theme, onThemeToggle }) => {
                   <span className="text-xs text-slate-400 font-bold uppercase">Workspace Members</span>
                   <span className="text-lg font-black text-indigo-400">{teamSize} developers</span>
                 </div>
-                <input 
-                  type="range" 
-                  min="3" 
-                  max="50" 
+                <input
+                  type="range"
+                  min="3"
+                  max="50"
                   value={teamSize}
                   onChange={(e) => setTeamSize(parseInt(e.target.value))}
                   className="w-full accent-indigo-500 bg-slate-800 h-2 rounded-lg cursor-pointer"
@@ -414,7 +413,7 @@ const Landing = ({ theme, onThemeToggle }) => {
             {/* Simulated Workspace Metrics */}
             <div className="lg:col-span-7">
               <div className="grid grid-cols-2 gap-4">
-                
+
                 <div className="glass p-5 rounded-2xl border border-white/5 flex flex-col justify-between">
                   <div className="size-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4">
                     <CheckCircle2 size={16} />
@@ -490,8 +489,8 @@ const Landing = ({ theme, onThemeToggle }) => {
               { name: 'Tailwind CSS v4', color: 'border-cyan-500/25 bg-cyan-500/5 text-cyan-400' },
               { name: 'Vite 8 / Rolldown', color: 'border-amber-500/25 bg-amber-500/5 text-amber-400' },
             ].map((tech, idx) => (
-              <span 
-                key={idx} 
+              <span
+                key={idx}
                 className={`px-4 py-2.5 rounded-2xl border text-xs font-bold font-mono shadow-sm hover:scale-[1.03] transition-all cursor-default ${tech.color}`}
               >
                 {tech.name}
@@ -505,14 +504,14 @@ const Landing = ({ theme, onThemeToggle }) => {
           <div className="glass rounded-3xl p-8 md:p-16 max-w-4xl mx-auto border border-white/5 relative overflow-hidden">
             <div className="absolute -top-24 -left-24 size-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -right-24 size-48 bg-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-            
+
             <h2 className="text-3xl md:text-5xl font-black mb-6 text-white leading-tight">
               Boost your team velocity now.
             </h2>
             <p className="text-slate-300 text-sm md:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
               Create secure workspaces, assign priorities, run kanban cards, and join collaborative channels in 30 seconds.
             </p>
-            
+
             <div className="flex flex-wrap gap-4 justify-center">
               <Link to="/signup" className="btn-primary px-8 py-4 font-bold rounded-xl shadow-xl hover:scale-[1.03] transition-transform text-sm">
                 Sign Up For Free Workspace
@@ -521,7 +520,7 @@ const Landing = ({ theme, onThemeToggle }) => {
                 Access Existing Workspace
               </Link>
             </div>
-            
+
             <div className="mt-8 flex items-center justify-center gap-8 text-[11px] text-slate-500 font-bold uppercase flex-wrap">
               <span className="flex items-center gap-1.5"><Check size={14} className="text-emerald-400" /> Free 14-day trial</span>
               <span className="flex items-center gap-1.5"><Check size={14} className="text-emerald-400" /> No credit card required</span>
@@ -557,14 +556,14 @@ const Landing = ({ theme, onThemeToggle }) => {
               }
             ].map((faq, index) => (
               <div key={index} className="glass rounded-xl border border-white/5 overflow-hidden transition-all duration-300">
-                <button 
+                <button
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   className="w-full px-6 py-4 flex items-center justify-between text-left font-semibold text-slate-100 hover:bg-white/5 transition-colors"
                 >
                   <span className="text-sm md:text-base text-slate-200">{faq.q}</span>
-                  <ChevronDown 
-                    size={16} 
-                    className={`text-slate-400 transition-transform duration-300 ${openFaq === index ? 'rotate-180 text-indigo-400' : ''}`} 
+                  <ChevronDown
+                    size={16}
+                    className={`text-slate-400 transition-transform duration-300 ${openFaq === index ? 'rotate-180 text-indigo-400' : ''}`}
                   />
                 </button>
                 {openFaq === index && (
@@ -593,7 +592,7 @@ const Landing = ({ theme, onThemeToggle }) => {
               A premium collaboration workspace built for agile engineering squads. Empowering developers to build, track, and ship high-fidelity products in real-time.
             </p>
             <div className="text-[10px] text-slate-500 font-medium">
-              &copy; {new Date().getFullYear()} Team Task Manager Inc. All rights reserved.
+              &copy; {new Date().getFullYear()} Team Task Manager Inc. All rights reserved By Sandeep Yallamilli
             </div>
           </div>
 
