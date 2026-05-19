@@ -78,7 +78,7 @@ const TaskDetailsModal = ({ isOpen, onClose, task, onTaskUpdate }) => {
         mimeType: file.type,
         size: file.size,
         url: uploadRes.data,
-        uploadedBy: user.id || user._id,
+        uploadedBy: user?.id || user?._id,
         uploadedAt: new Date().toISOString()
       };
 

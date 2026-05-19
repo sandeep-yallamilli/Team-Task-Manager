@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import AppLayout from '../components/layout/AppLayout';
 import api from '../services/api';
+import socket from '../services/socket';
 import { 
   Plus, 
   LayoutGrid, 
@@ -60,6 +61,28 @@ const Tasks = ({ theme, onThemeToggle }) => {
       fetchTasks();
     }, 300); // Debounce search
     return () => clearTimeout(timer);
+  }, [fetchTasks]);
+
+  useEffect(() => {
+    socket.on('taskCreated', () => {
+      fetchTasks();
+    });
+
+    socket.on('taskUpdated', (updatedTask) => {
+      setTasks((prev) =>
+        prev.map((t) => (t._id === updatedTask._id ? { ...t, ...updatedTask } : t))
+      );
+    });
+
+    socket.on('taskDeleted', (deletedTaskId) => {
+      setTasks((prev) => prev.filter((t) => t._id !== deletedTaskId));
+    });
+
+    return () => {
+      socket.off('taskCreated');
+      socket.off('taskUpdated');
+      socket.off('taskDeleted');
+    };
   }, [fetchTasks]);
 
   const handleTaskUpdate = (updatedTask) => {

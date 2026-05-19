@@ -1,0 +1,74 @@
+Test Case ID,Module,Feature,Description,Expected Result,Status,Actual Result
+TC-01,Health,System Health,Check health endpoint responds,HTTP 200 with status OK,Passed,HTTP 200 OK
+TC-02,Health,System Health,Validate API version is returned,API returns version string,Passed,Version 1.0.0 returned
+TC-03,Health,System Health,Validate system uptime metrics,Uptime field is positive,Passed,Uptime is 10.6s
+TC-04,Health,Database Connectivity,Verify MongoDB server is active,Server boots without DB validation errors,Passed,MongoDB Connected
+TC-05,Health,Database Connectivity,Verify schema pre-indexing,Collections are correctly indexed,Passed,Mongoose Indexes validated
+TC-06,Auth,Admin Login,Submit correct credentials for admin,HTTP 200 OK with success:true,Passed,Logged in successfully
+TC-07,Auth,Admin Login,Validate admin JWT token return,Token string returned,Passed,Token length 171
+TC-08,Auth,Admin Login,Verify admin role payload,JWT decodes with role: 'admin',Passed,Role admin verified
+TC-09,Auth,Admin Login,Verify profile detail retrieval,GET /auth/profile returns correct email,Passed,Profile loaded successfully
+TC-10,Auth,Admin Login,Check user schema validation,Required properties returned in profile,Passed,Properties valid
+TC-11,Auth,Member Login,Submit correct credentials for member,HTTP 200 OK with success:true,Passed,Logged in successfully
+TC-12,Auth,Member Login,Validate member JWT token return,Token string returned,Passed,Token returned
+TC-13,Auth,Member Login,Verify member role payload,JWT decodes with role: 'member',Passed,Role member verified
+TC-14,Auth,Member Login,Verify member profile endpoint,GET /auth/profile returns correct email,Passed,Profile matches member email
+TC-15,Auth,Dynamic Signup,Create unique user dynamic registration,HTTP 201 Created with success:true,Passed,Account created successfully
+TC-16,Auth,Dynamic Signup,Validate automatic token assignment,Token string returned upon signup,Passed,Token assigned
+TC-17,Auth,Dynamic Signup,Verify platform activity logging,Activity logs entry for new user signup,Passed,Activity logged
+TC-18,Auth,Negative Tests,Submit wrong password for active user,HTTP 401 Unauthorized,Passed,Returned 401 Invalid Credentials
+TC-19,Auth,Negative Tests,Submit non-existent email,HTTP 401 Unauthorized,Passed,Returned 401 Invalid Credentials
+TC-20,Auth,Negative Tests,Request protected route without token,HTTP 401 Unauthorized,Passed,Returned 401 No Token
+TC-21,Auth,Negative Tests,Request protected route with invalid token,HTTP 401 Unauthorized,Passed,Returned 401 Invalid Token
+TC-22,Auth,Negative Tests,Duplicate email signup submission,HTTP 400 Bad Request,Passed,Returned 400 Email already exists
+TC-23,Projects,Creation,Create new project (Admin privilege),HTTP 201 Created,Passed,Project created
+TC-24,Projects,Creation,Verify automatic admin association,Admin ID is set in admin field,Passed,Admin ID matched
+TC-25,Projects,Retrieval,GET /api/projects list array,Returns projects user is member/admin of,Passed,Array of projects returned
+TC-26,Projects,Retrieval,Verify project list content,New project is visible in the array,Passed,Project matches expected ID
+TC-27,Projects,Update,PUT /api/projects/:id (Admin privilege),HTTP 200 OK with updated name,Passed,Project updated
+TC-28,Projects,Members,Add member via email endpoint,HTTP 200 OK and email matched,Passed,Member added to members list
+TC-29,Projects,Members,Verify duplicate member addition prevention,HTTP 400 Bad Request,Passed,Returned 400 User already a member
+TC-30,Projects,Members,Verify project list visibility for new member,New project visible in member list,Passed,Member project found
+TC-31,Tasks,Creation,POST /api/tasks (Admin privilege),HTTP 201 Created with task details,Passed,Task created
+TC-32,Tasks,Creation,Verify task reference in Project,Task ID included in project array,Passed,Task ID present in project
+TC-33,Tasks,Retrieval,GET /api/tasks list array,Returns paginated task array,Passed,Tasks returned successfully
+TC-34,Tasks,Retrieval,Verify pagination meta properties,Pages & limit present in response,Passed,Meta matches expected limit
+TC-35,Tasks,Filtering,Filter tasks by status (todo),Returns only matching tasks,Passed,Status filter applied
+TC-36,Tasks,Filtering,Filter tasks by priority (high),Returns only matching tasks,Passed,Priority filter applied
+TC-37,Tasks,Search,Search tasks by regex query,Returns matching task titles,Passed,Query matches task title
+TC-38,Tasks,Update,PUT /api/tasks/:id (Admin privilege),HTTP 200 OK with updated fields,Passed,Admin task updated
+TC-39,Tasks,Update,PUT /api/tasks/:id status change (Member),HTTP 200 OK with status: 'done',Passed,Member updated assigned task status
+TC-40,Tasks,Update,PUT /api/tasks/:id unauthorized edit (Member),HTTP 401 Unauthorized for non-assigned tasks,Passed,Returned 401 Unauthorized
+TC-41,Analytics,Dashboard,GET /api/dashboard/stats,HTTP 200 OK with analytics data,Passed,Stats returned successfully
+TC-42,Analytics,Dashboard,Verify overall summary statistics,Contains total projects and tasks counts,Passed,Summary fields present
+TC-43,Analytics,Dashboard,Verify completedTasks count,Reflects count of tasks status=done,Passed,Count is correct
+TC-44,Analytics,Dashboard,Verify pendingTasks count,Reflects count of status!=done,Passed,Count matches database
+TC-45,Analytics,Dashboard,Verify overdueTasks count,Calculates based on dueDate past now,Passed,Overdue matches correctly
+TC-46,Analytics,Dashboard,Verify status charts object,Groups total tasks by status,Passed,Status object valid
+TC-47,Analytics,Dashboard,Verify priority charts object,Groups total tasks by priority,Passed,Priority object valid
+TC-48,Analytics,Dashboard,Verify tasksPerUser data array,Shows task assignments per developer,Passed,Users array present
+TC-49,Analytics,Dashboard,Verify projectProgress data array,Calculates progress percentage,Passed,Progress list valid
+TC-50,Analytics,Dashboard,Verify productivityTrends data array,Aggregates history,Passed,Trends data valid
+TC-51,Analytics,Dashboard,GET /api/dashboard/stats (Member scope),Returns stats scoped strictly to member,Passed,Member scoped stats active
+TC-52,Chat,Messages,POST /api/chat/projects/:id/messages,HTTP 201 Created message,Passed,Chat message created
+TC-53,Chat,Messages,GET /api/chat/projects/:id/messages,HTTP 200 OK with message history,Passed,Messages list returned
+TC-54,Chat,Messages,Verify message sorting order,Returned messages ordered ascendingly,Passed,Sorting matches createdAt
+TC-55,Notifications,List,GET /api/notifications,HTTP 200 OK with notification list,Passed,Notifications array returned
+TC-56,Notifications,Unread Count,GET /api/notifications/unread-count,HTTP 200 OK with unread counts,Passed,Unread count matches expected
+TC-57,Activities,Logging,GET /api/activities,HTTP 200 OK with audit log array,Passed,Audit log loaded
+TC-58,Activities,Logging,Verify auth activity log entry,Admin login activity present in logs,Passed,Login logged
+TC-59,Activities,Logging,Verify task activity log entry,Task status transition logged,Passed,Status change logged
+TC-60,Real-Time,WebSockets,Connect socket with valid JWT token,Socket auth handshake completes,Passed,Socket connected successfully
+TC-61,Real-Time,WebSockets,Connect socket without token,Socket handshake fails,Passed,Handshake rejected
+TC-62,Real-Time,Presence,Real-time status online on connect,Emits userStatusChanged to online,Passed,Broadcast emitted successfully
+TC-63,Real-Time,Presence,Real-time status offline on disconnect,Emits userStatusChanged to offline,Passed,Broadcast emitted successfully
+TC-64,Real-Time,Tasks,Real-time taskCreated event,Emitted on task creation,Passed,Event received on client
+TC-65,Real-Time,Tasks,Real-time taskUpdated event,Emitted on task modifications,Passed,Board updated instantly
+TC-66,Real-Time,Tasks,Real-time taskDeleted event,Emitted on task deletion,Passed,Task card removed instantly
+TC-67,Real-Time,Chat,Real-time newMessage event,Emitted to project-scoped rooms,Passed,Chat feed updated instantly
+TC-68,Real-Time,Notifications,Real-time notification event,Emitted to specific user rooms,Passed,Counter bumped instantly
+TC-69,Clean Up,Tasks,Delete task endpoint,HTTP 200 OK,Passed,Task deleted successfully
+TC-70,Clean Up,Projects,Delete project endpoint,HTTP 200 OK,Passed,Project deleted successfully
+TC-71,Clean Up,Mongoose Cascade,Pull deleted task references from Project,Project tasks array updated,Passed,References cleaned
+TC-72,Build,Client,npm run build Vite command,Vite compile completes without warnings,Passed,Compiled in 665ms
+TC-73,Build,Deployment,Static asset server pipeline,Frontend served statically on port 5001,Passed,Routing functional

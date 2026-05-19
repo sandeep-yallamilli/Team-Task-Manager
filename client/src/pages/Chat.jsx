@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import AppLayout from '../components/layout/AppLayout';
 import { useSelector } from 'react-redux';
 import { Send, Hash, Users, MessageSquare, Loader2, Search } from 'lucide-react';
-import io from 'socket.io-client';
+import socket from '../services/socket';
 import api from '../services/api';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -11,20 +11,14 @@ const Chat = ({ theme, onThemeToggle }) => {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
-  const [onlineUsers, setOnlineUsers] = useState([]);
+  const [usersList, setUsersList] = useState([]);
   const messagesEndRef = useRef(null);
-  const socketRef = useRef(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
-    // Initialize Socket
-    socketRef.current = io('http://localhost:5001');
-    
-    socketRef.current.emit('joinUser', user.id || user._id);
-
     // Fetch initial messages
     const fetchMessages = async () => {
       try {
@@ -37,20 +31,51 @@ const Chat = ({ theme, onThemeToggle }) => {
       }
     };
 
+    // Fetch team members with status
+    const fetchUsers = async () => {
+      try {
+        const { data } = await api.get('/auth/users');
+        setUsersList(data.data || []);
+      } catch (err) {
+        console.error('Failed to fetch team members:', err);
+      }
+    };
+
     fetchMessages();
+    fetchUsers();
 
     // Listen for new messages
-    socketRef.current.on('newMessage', (message) => {
-      setMessages((prev) => [...prev, message]);
+    socket.on('newMessage', (message) => {
+      setMessages((prev) => {
+        // If message is from current user, we already added it optimistically.
+        // We match by content and sender ID to update it with the database version (which has _id).
+        const isFromMe = message.sender?.id === (user?.id || user?._id);
+        if (isFromMe) {
+          const optimisticIndex = prev.findIndex(m => !m._id && m.content === message.content);
+          if (optimisticIndex !== -1) {
+            const updated = [...prev];
+            updated[optimisticIndex] = message;
+            return updated;
+          }
+        }
+        
+        // Prevent duplicate loads
+        const exists = prev.some((m) => m._id === message._id);
+        if (exists) return prev;
+        return [...prev, message];
+      });
     });
 
-    // Listen for presence
-    socketRef.current.on('userStatusChanged', ({ userId, status }) => {
-       // Presence logic here if needed
+    // Listen for real-time presence updates
+    socket.on('userStatusChanged', ({ userId, status }) => {
+      setUsersList((prev) =>
+        prev.map((u) => (u._id === userId ? { ...u, status } : u))
+      );
     });
 
     return () => {
-      socketRef.current.disconnect();
+      socket.off('newMessage');
+      socket.off('userStatusChanged');
     };
   }, [user]);
 
@@ -63,20 +88,21 @@ const Chat = ({ theme, onThemeToggle }) => {
     const messageData = {
       content: newMessage,
       sender: {
-        id: user.id || user._id,
-        name: user.name,
-        avatar: user.avatar
+        id: user?.id || user?._id,
+        name: user?.name,
+        avatar: user?.avatar
       },
       createdAt: new Date().toISOString()
     };
 
-    // Optimistic update
+    // Optimistic update (without database _id)
     setMessages((prev) => [...prev, messageData]);
     setNewMessage('');
 
     try {
-      await api.post('/chat/global', { content: messageData.content });
-      socketRef.current.emit('sendMessage', messageData);
+      const { data } = await api.post('/chat/global', { content: messageData.content });
+      // Emit the returned database message containing the true _id
+      socket.emit('sendMessage', data.data || messageData);
     } catch (err) {
       console.error('Failed to send message:', err);
     }
@@ -115,12 +141,35 @@ const Chat = ({ theme, onThemeToggle }) => {
               </div>
             </div>
             <p className="px-4 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-4">Direct Messages</p>
-            <div className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-2xl cursor-pointer transition-colors group">
-                <div className="relative">
-                  <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" className="size-10 rounded-xl border border-white/10" alt="Bot" />
-                  <div className="absolute -bottom-1 -right-1 size-3 bg-emerald-500 border-2 border-[#0f172a] rounded-full"></div>
-                </div>
-                <p className="text-sm font-medium text-slate-300 group-hover:text-slate-100 transition-colors">Team Assistant</p>
+            <div className="space-y-1">
+              <div className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-2xl cursor-pointer transition-colors group">
+                  <div className="relative">
+                    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" className="size-10 rounded-xl border border-white/10" alt="Bot" />
+                    <div className="absolute -bottom-1 -right-1 size-3 bg-emerald-500 border-2 border-[#0f172a] rounded-full"></div>
+                  </div>
+                  <p className="text-sm font-medium text-slate-300 group-hover:text-slate-100 transition-colors">Team Assistant</p>
+              </div>
+
+              {usersList
+                .filter((u) => u._id !== (user?.id || user?._id))
+                .map((member) => (
+                  <div key={member._id} className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-2xl cursor-pointer transition-colors group">
+                    <div className="relative">
+                      <img 
+                        src={member.avatar || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'} 
+                        className="size-10 rounded-xl border border-white/10 object-cover" 
+                        alt={member.name} 
+                      />
+                      <div className={`absolute -bottom-1 -right-1 size-3 border-2 border-[#0f172a] rounded-full ${
+                        member.status === 'online' ? 'bg-emerald-500' : 'bg-slate-500'
+                      }`}></div>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-slate-300 group-hover:text-slate-100 transition-colors truncate max-w-[150px]">{member.name}</p>
+                      <p className="text-[10px] text-slate-500 capitalize">{member.role}</p>
+                    </div>
+                  </div>
+                ))}
             </div>
           </div>
         </div>
@@ -163,7 +212,7 @@ const Chat = ({ theme, onThemeToggle }) => {
             ) : (
               <AnimatePresence>
                 {messages.map((msg, idx) => {
-                  const isMe = msg.sender?.id === (user.id || user._id);
+                  const isMe = msg.sender?.id === (user?.id || user?._id);
                   return (
                     <motion.div 
                       key={idx}

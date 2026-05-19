@@ -157,3 +157,18 @@ const sendTokenResponse = (user, statusCode, res) => {
     },
   });
 };
+
+// @desc    Get all users
+// @route   GET /api/auth/users
+// @access  Private
+exports.getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find({}).select('name email role avatar status lastLogin');
+    res.status(200).json({
+      success: true,
+      data: users
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+};

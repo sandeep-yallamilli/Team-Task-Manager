@@ -30,11 +30,11 @@ import {
 import { useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
 
-const StatCard = ({ title, value, icon: Icon, trend, color }) => (
+const StatCard = ({ title, value, icon: Icon, trend, bgColor, textColor }) => (
   <div className="metric-card">
     <div className="flex items-start justify-between mb-4">
-      <div className={`p-3 rounded-xl ${color} bg-opacity-20 text-opacity-100 border border-white/10`}>
-        <Icon size={24} className={color.replace('bg-', 'text-')} />
+      <div className={`p-3 rounded-xl ${bgColor} border border-white/10 flex items-center justify-center`}>
+        <Icon size={24} className={textColor} />
       </div>
       {trend !== undefined && (
         <div className={`flex items-center gap-1 text-sm font-medium ${trend >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
@@ -116,28 +116,32 @@ const Dashboard = ({ theme, onThemeToggle }) => {
             title="Total Projects" 
             value={stats?.summary?.totalProjects || 0} 
             icon={Briefcase} 
-            color="bg-sky-500"
+            bgColor="bg-sky-500/20"
+            textColor="text-sky-400"
             trend={12}
           />
           <StatCard 
             title="Active Tasks" 
             value={stats?.summary?.pendingTasks || 0} 
             icon={CheckSquare} 
-            color="bg-amber-500"
+            bgColor="bg-amber-500/20"
+            textColor="text-amber-400"
             trend={-5}
           />
           <StatCard 
             title="Completed" 
             value={stats?.summary?.completedTasks || 0} 
             icon={Clock} 
-            color="bg-emerald-500"
+            bgColor="bg-emerald-500/20"
+            textColor="text-emerald-400"
             trend={24}
           />
           <StatCard 
             title="Overdue" 
             value={stats?.summary?.overdueTasks || 0} 
             icon={AlertCircle} 
-            color="bg-rose-500"
+            bgColor="bg-rose-500/20"
+            textColor="text-rose-400"
             trend={2}
           />
         </div>

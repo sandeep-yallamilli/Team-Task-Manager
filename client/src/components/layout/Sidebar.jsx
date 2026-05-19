@@ -81,7 +81,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
         <div className="mt-auto p-6 border-t border-white/10">
           <Link to="/profile" className="flex items-center gap-3 mb-6 px-2 hover:bg-white/10 p-2 rounded-xl transition-all cursor-pointer">
             <img
-              src={user?.avatar}
+              src={user?.avatar || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'}
               alt="avatar"
               className="size-10 rounded-full object-cover border-2 border-sky-500/60"
             />

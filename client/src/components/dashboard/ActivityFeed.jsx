@@ -3,6 +3,7 @@ import { Clock, User, CheckSquare, PlusCircle, MessageSquare } from 'lucide-reac
 
 const ActivityFeed = ({ activities }) => {
   const getIcon = (action) => {
+    if (!action) return <Clock size={16} className="text-slate-600" />;
     if (action.includes('Created')) return <PlusCircle size={16} className="text-primary-600" />;
     if (action.includes('Updated')) return <CheckSquare size={16} className="text-amber-600" />;
     if (action.includes('Comment')) return <MessageSquare size={16} className="text-blue-600" />;
@@ -21,7 +22,7 @@ const ActivityFeed = ({ activities }) => {
           </div>
           <div className="flex-1 pb-6">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-bold text-slate-900">{activity.user?.name}</span>
+              <span className="text-sm font-bold text-slate-900">{activity.user?.name || 'System'}</span>
               <span className="text-[10px] text-slate-400 font-medium">
                 {new Date(activity.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </span>

@@ -175,6 +175,12 @@ exports.deleteTask = async (req, res) => {
         $pull: { tasks: task._id }
     });
 
+    // Emit socket event
+    const io = req.app.get('io');
+    if (io) {
+      io.to(task.project.toString()).emit('taskDeleted', task._id);
+    }
+
     await task.deleteOne();
 
     res.status(200).json({ success: true, data: {} });
